@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth scroll-pt-24">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEN EMPLOI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { navy: '#060c22' } } } }
+    </script>
+    <style type="text/tailwindcss">
+        @layer components {
+            /* Image de fond du hero : ton fichier local en premier, puis une photo du site officiel si le fichier est absent.
+               >>> Pour mettre la VRAIE image du site : remplace l'adresse de la 2e url(...) par celle trouvée avec F12. */
+            .hero-bg { background-image: url('images/imageBg.jpg'), url('https://emploi-sen.com/img/SENEMPLOI/IMAGES/t3.jpeg'); }
+            .nav-link { @apply text-white transition-all duration-300 hover:text-orange-500 hover:-translate-y-0.5 inline-block; }
+            .sub-link { @apply block px-4 py-2 text-white hover:bg-orange-500 whitespace-nowrap; }
+            .titre { @apply text-3xl md:text-4xl font-bold text-center text-navy; }
+            .sous-titre { @apply text-xl text-gray-500 text-center mt-2; }
+            .btn-orange { @apply rounded-3xl border border-orange-500 px-7 py-2 text-white transition-all duration-300 hover:bg-orange-500 hover:-translate-y-0.5 hover:shadow-lg; }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- ========== HEADER ========== -->
+    <header class="fixed top-0 left-0 z-50 w-full bg-navy/80 shadow">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-6">
+            <a href="#intro"><img src="https://emploi-sen.com/img/SEN.png" alt="Logo SENEMPLOI" class="w-24"></a>
+
+            <ul id="menu" class="hidden items-center gap-6 lg:flex">
+                <li><a href="#intro" class="nav-link">Accueil</a></li>
+
+                <li class="group relative py-6">
+                    <a href="#caracteristiques" class="nav-link">Participer <i class="fa-solid fa-chevron-down text-xs"></i></a>
+                    <ul class="invisible absolute left-0 top-full bg-navy opacity-0 transition-all duration-300 group-hover:visible group-hover:opacity-100">
+                        <li><a href="participer.html" class="sub-link">Exposer</a></li>
+                        <li><a href="sponsoriser.html" class="sub-link">Sponsoriser</a></li>
+                        <li><a href="deleguer.html" class="sub-link">Déléguer</a></li>
+                        <li><a href="visiter.html" class="sub-link">Visiter</a></li>
+                    </ul>
+                </li>
+
+                <li class="group relative py-6">
+                    <a href="#partenaires" class="nav-link">Partenaires <i class="fa-solid fa-chevron-down text-xs"></i></a>
+                    <ul class="invisible absolute left-0 top-full bg-navy opacity-0 transition-all duration-300 group-hover:visible group-hover:opacity-100">
+                        <li><a href="sponsors.html" class="sub-link">Sponsors</a></li>
+                        <li><a href="exposants.html" class="sub-link">Exposants</a></li>
+                        <li><a href="media.html" class="sub-link">Média</a></li>
+                    </ul>
+                </li>
+
+                <li class="group relative py-6">
+                    <a href="#programme" class="nav-link">Agenda <i class="fa-solid fa-chevron-down text-xs"></i></a>
+                    <ul class="invisible absolute left-0 top-full bg-navy opacity-0 transition-all duration-300 group-hover:visible group-hover:opacity-100">
+                        <li><a href="presentation.html" class="sub-link">Présentation</a></li>
+                        <li><a href="programme.html" class="sub-link">Programme</a></li>
+                        <li><a href="#programme" class="sub-link">Orateurs</a></li>
+                    </ul>
+                </li>
+
+                <li class="group relative py-6">
+                    <a href="#lieu" class="nav-link">Lieu &amp; Voyage <i class="fa-solid fa-chevron-down text-xs"></i></a>
+                    <ul class="invisible absolute left-0 top-full bg-navy opacity-0 transition-all duration-300 group-hover:visible group-hover:opacity-100">
+                        <li><a href="lieu.html" class="sub-link">Lieu</a></li>
+                        <li><a href="horaire.html" class="sub-link">Horaire</a></li>
+                        <li><a href="conseilsvoyage.html" class="sub-link">Conseils de voyage</a></li>
+                    </ul>
+                </li>
+
+                <li class="group relative py-6">
+                    <a href="#galerie" class="nav-link">Actualités <i class="fa-solid fa-chevron-down text-xs"></i></a>
+                    <ul class="invisible absolute left-0 top-full bg-navy opacity-0 transition-all duration-300 group-hover:visible group-hover:opacity-100">
+                        <li><a href="#concours" class="sub-link">Projets innovants</a></li>
+                        <li><a href="communique.html" class="sub-link">Communiqué de presse</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="#contact" class="nav-link">Recrutement</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="flex items-center gap-4">
+                <div class="lang-switch flex items-center gap-2"><button type="button" class="lang-btn" data-lang="fr" aria-label="Français" title="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button><button type="button" class="lang-btn" data-lang="en" aria-label="English" title="English"><svg viewBox="0 0 741 390" preserveAspectRatio="none" aria-hidden="true"><rect width="741" height="390" fill="#fff"/><rect y="0" width="741" height="30" fill="#B22234"/><rect y="60" width="741" height="30" fill="#B22234"/><rect y="120" width="741" height="30" fill="#B22234"/><rect y="180" width="741" height="30" fill="#B22234"/><rect y="240" width="741" height="30" fill="#B22234"/><rect y="300" width="741" height="30" fill="#B22234"/><rect y="360" width="741" height="30" fill="#B22234"/><rect width="296" height="210" fill="#3C3B6E"/><g fill="#fff"><circle cx="37" cy="35" r="13"/><circle cx="37" cy="82" r="13"/><circle cx="37" cy="129" r="13"/><circle cx="37" cy="176" r="13"/><circle cx="92" cy="35" r="13"/><circle cx="92" cy="82" r="13"/><circle cx="92" cy="129" r="13"/><circle cx="92" cy="176" r="13"/><circle cx="147" cy="35" r="13"/><circle cx="147" cy="82" r="13"/><circle cx="147" cy="129" r="13"/><circle cx="147" cy="176" r="13"/><circle cx="202" cy="35" r="13"/><circle cx="202" cy="82" r="13"/><circle cx="202" cy="129" r="13"/><circle cx="202" cy="176" r="13"/><circle cx="257" cy="35" r="13"/><circle cx="257" cy="82" r="13"/><circle cx="257" cy="129" r="13"/><circle cx="257" cy="176" r="13"/></g></svg></button></div>
+                <a data-register href="#contact" class="whitespace-nowrap rounded-3xl border border-gray-300 bg-orange-500 px-5 py-1 text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#b0b4c3] hover:text-navy hover:shadow-lg">S’inscrire</a>
+                <button id="burger" class="text-2xl text-white lg:hidden" aria-label="Ouvrir le menu"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section id="intro" class="relative flex min-h-[800px] items-center justify-center hero-bg bg-cover bg-center bg-no-repeat">
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="relative px-4 pt-20 text-center text-white">
+            <h1 class="text-4xl font-bold leading-[1.4] md:text-5xl">Première édition <br><span class="text-orange-500">SENEMPLOI</span> 2024</h1>
+            <p class="mt-4 text-xl leading-loose">Salon international de l’entrepreneuriat, de l’emploi et de la formation du Sénégal<br>30 Mai au 01 Juin 2024, au Grand Théâtre National de Dakar</p>
+            <a href="#contact" class="btn-orange mt-6 inline-block">Obtenir la brochure</a>
+        </div>
+    </section>
+
+    <!-- ========== À PROPOS ========== -->
+    <section id="apropos" class="px-6 py-16">
+        <h2 class="titre">À PROPOS DE L’ÉVÉNEMENT</h2>
+        <div class="mx-auto mt-12 flex max-w-6xl flex-col items-center gap-10 lg:flex-row">
+            <p class="flex-1 text-justify leading-relaxed">La première édition du Salon international sénégalais de l’entrepreneuriat, de l’emploi et de l’innovation (SENEMPLOI 2024) se tiendra du 30 Mai au 01 Juin 2024 au Grand Théâtre National de Dakar. L’événement sera organisé par Ametrade Sénégal avec le soutien du Ministère de la Jeunesse, du Ministère de l’Emploi, du Club des Investisseurs Sénégalais, de l’Agence Nationale pour la Promotion de l’Emploi des Jeunes (ANPEJ), l’Agence de développement et d’encadrement des Petites et Moyennes Entreprises (ADEPME) et de l’African Business Roundtable. SENEMPLOI 2024 est l’occasion de réunir startups, entrepreneurs, experts en ressources humaines et investisseurs dans un cadre d’échanges, de propositions et d’engagements pour la réalisation des grands objectifs de la main-d’œuvre sénégalaise à travers l’emploi et la création d’entreprises. Le catalyseur pour y parvenir est de soutenir le travail indépendant des jeunes, la formation, l’innovation, le contenu local et l’entrepreneuriat. SENEMPLOI 2024 intégrera la « Convention des entrepreneurs africains », organisée en partenariat avec l’African Business Roundtable. La Convention des entrepreneurs est un programme pionnier pour le stade de l’idée, le stade de démonstration ou les startups existantes avec des idées innovantes qui promeut les affaires en Afrique. Le thème principal du SENEMPLOI est « Réguler le contenu local pour l’entrepreneuriat, l’emploi et l’innovation ».</p>
+            <img src="https://emploi-sen.com/img/5.png" alt="Participants au salon" class="w-full max-w-md rounded-lg">
+        </div>
+    </section>
+
+    <!-- ========== CARACTÉRISTIQUES ========== -->
+    <section id="caracteristiques" class="px-6 pb-16">
+        <h2 class="titre">PRINCIPALES CARACTÉRISTIQUES DE SENEMPLOI 2024</h2>
+        <div class="mx-auto mt-12 grid max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-4">
+
+            <article id="panel">
+                <div class="group relative h-[300px] overflow-hidden rounded-lg">
+                    <img src="https://emploi-sen.com/img/caractéristiques/1.png" alt="" class="h-full w-full object-cover">
+                    <div class="absolute inset-x-0 bottom-0 flex h-1/2 translate-y-full items-center justify-center bg-black/60 px-4 text-center text-white transition-transform duration-300 group-hover:translate-y-0">Panel et table ronde</div>
+                </div>
+                <p class="mt-4">Assister à des discussions importantes sur les facteurs de promotion de l’emploi au Sénégal. Renseignez-vous sur les plans d’action pour réglementer le contenu local dans tous les secteurs afin d’encourager une main-d’œuvre locale qualifiée.</p>
+            </article>
+
+            <article id="evenement-commercial">
+                <div class="group relative h-[300px] overflow-hidden rounded-lg">
+                    <img src="https://emploi-sen.com/img/caractéristiques/2.png" alt="" class="h-full w-full object-cover">
+                    <div class="absolute inset-x-0 bottom-0 flex h-1/2 translate-y-full items-center justify-center bg-black/60 px-4 text-center text-white transition-transform duration-300 group-hover:translate-y-0">Un événement commercial de 3 jours</div>
+                </div>
+                <p class="mt-4">Vous permettre de : promouvoir votre projet ou votre démarrage, trouver la « future recrue » de votre entreprise, présenter vos projets à un public large et prédéfini, promouvoir vos solutions pour responsabiliser les start-ups et l’emploi.</p>
+            </article>
+
+            <article id="convention">
+                <div class="group relative h-[300px] overflow-hidden rounded-lg">
+                    <img src="https://emploi-sen.com/img/caractéristiques/4.png" alt="" class="h-full w-full object-cover">
+                    <div class="absolute inset-x-0 bottom-0 flex h-1/2 translate-y-full items-center justify-center bg-black/60 px-4 text-center text-white transition-transform duration-300 group-hover:translate-y-0">Convention des entrepreneurs africains</div>
+                </div>
+                <p class="mt-4">Une conférence panafricaine de deux jours comprenant : une discussion de haut niveau en 2 à 3 segments, une plate-forme pour que des entrepreneurs notables et des personnalités du monde des affaires racontent leurs histoires et inspirent les entrepreneurs à venir.</p>
+            </article>
+
+            <article id="concours">
+                <div class="group relative h-[300px] overflow-hidden rounded-lg">
+                    <img src="https://emploi-sen.com/img/caractéristiques/3.png" alt="" class="h-full w-full object-cover">
+                    <div class="absolute inset-x-0 bottom-0 flex h-1/2 translate-y-full items-center justify-center bg-black/60 px-4 text-center text-white transition-transform duration-300 group-hover:translate-y-0">Concours des projets les plus innovants</div>
+                </div>
+                <p class="mt-4">Révélez votre sens de la créativité au concours SEN’INNOV. Impressionnez un jury prédéfini en présentant votre projet innovant qui mérite un bon suivi.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- ========== PROGRAMME ========== -->
+    <section id="programme" class="bg-gray-200/60 px-6 py-16 text-center">
+        <h2 class="titre">PROGRAMME</h2>
+        <h3 class="sous-titre">Chronogramme de l’événement</h3>
+        <p class="mt-8">Le programme de SENEMPLOI 2024 sera bientôt disponible.</p>
+    </section>
+
+    <!-- ========== OBJECTIFS ========== -->
+    <section id="objectifs" class="px-6 py-16">
+        <h2 class="titre">LES OBJECTIFS DU SALON SENEMPLOI 2024</h2>
+        <h3 class="sous-titre">Quels sont les objectifs de SENEMPLOI 2024 ?</h3>
+        <p class="mx-auto mt-10 max-w-4xl text-center font-bold">Résoudre les problèmes majeurs concernant l’employabilité des jeunes, catalyser l’investissement dans des projets, créer une plate-forme pour les innovations et autonomiser de nouvelles entreprises durables en :</p>
+        <ul class="mx-auto mt-8 grid max-w-4xl gap-4 md:grid-cols-2">
+            <li class="flex gap-3"><i class="fa-solid fa-circle-check mt-1 text-orange-500"></i>Créant le lien entre les recruteurs et les candidats.</li>
+            <li class="flex gap-3"><i class="fa-solid fa-circle-check mt-1 text-orange-500"></i>Accompagnant les recruteurs en innovant dans les process pour attirer les talents.</li>
+            <li class="flex gap-3"><i class="fa-solid fa-circle-check mt-1 text-orange-500"></i>Accompagnant les candidats : coaching pré-entretien, orientation dans leurs choix de formation professionnelle.</li>
+            <li class="flex gap-3"><i class="fa-solid fa-circle-check mt-1 text-orange-500"></i>Promouvant des techniques de gestion innovantes.</li>
+            <li class="flex gap-3"><i class="fa-solid fa-circle-check mt-1 text-orange-500"></i>Identifiant les opportunités d’expansion du projet.</li>
+            <li class="flex gap-3"><i class="fa-solid fa-circle-check mt-1 text-orange-500"></i>Aidant les start-ups à lancer un nouveau projet ou produit.</li>
+            <li class="flex gap-3"><i class="fa-solid fa-circle-check mt-1 text-orange-500"></i>Connectant les start-ups aux sources de financement.</li>
+            <li class="flex gap-3"><i class="fa-solid fa-circle-check mt-1 text-orange-500"></i>Présentant les dernières tendances et innovations du marché.</li>
+        </ul>
+    </section>
+
+    <!-- ========== LIEU ========== -->
+    <section id="lieu" class="bg-gray-200/60 px-6 py-16">
+        <h2 class="titre">LIEU</h2>
+        <h3 class="sous-titre">Lieu de l’événement et galerie</h3>
+        <div class="mx-auto mt-10 grid max-w-6xl gap-6 lg:grid-cols-2">
+            <iframe title="Grand Théâtre National de Dakar" class="h-[350px] w-full rounded-lg" loading="lazy"
+                src="https://maps.google.com/maps?q=Grand+Th%C3%A9%C3%A2tre+National+de+Dakar&output=embed"></iframe>
+            <div class="grid grid-cols-2 gap-4">
+                <img src="https://emploi-sen.com/img/SENEMPLOI/IMAGES/t2.jpeg" alt="" class="h-40 w-full rounded-lg object-cover">
+                <img src="https://emploi-sen.com/img/SENEMPLOI/IMAGES/t3.jpeg" alt="" class="h-40 w-full rounded-lg object-cover">
+                <img src="https://emploi-sen.com/img/SENEMPLOI/IMAGES/t4.jpeg" alt="" class="h-40 w-full rounded-lg object-cover">
+                <img src="https://emploi-sen.com/img/SENEMPLOI/IMAGES/t5.jpeg" alt="" class="h-40 w-full rounded-lg object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HÔTELS ========== -->
+    <section id="hotels" class="px-6 py-16">
+        <h2 class="titre">HÔTELS</h2>
+        <h3 class="sous-titre">Quelques hôtels à côté du Grand Théâtre</h3>
+        <div class="mx-auto mt-10 grid max-w-6xl gap-8 md:grid-cols-3">
+            <article class="overflow-hidden rounded-lg border shadow">
+                <img src="https://emploi-sen.com/img/hotels/NOVOTEL.jpg" alt="Novotel Dakar" class="h-52 w-full object-cover">
+                <div class="p-5">
+                    <h4 class="text-xl font-bold text-navy">NOVOTEL</h4>
+                    <p class="mt-2 text-sm">Le Novotel Dakar est situé dans le centre de Dakar, face à l’océan Atlantique et à l’île historique de Gorée. Il propose une piscine extérieure, une salle de sport et un court de tennis. Les chambres sont spacieuses et décorées dans un style contemporain. <span class="hotel-more hidden">Elles sont équipées d’une salle de bains privative et d’une télévision. Vous bénéficierez gratuitement d’une connexion Wi-Fi. Un petit-déjeuner est servi tous les matins. Vous pourrez déguster une cuisine régionale au restaurant. Après le dîner, vous pourrez vous détendre en savourant une boisson au bar ou dans les élégants salons climatisés de l’hôtel. Le Novotel Dakar se trouve à 5 minutes de la place de l’Indépendance et à 45 km de l’aéroport international Blaise Diagne. Un parking privé est à votre disposition sur place.</span></p>
+                    <button type="button" class="hotel-toggle mt-3 text-sm font-semibold text-orange-500 hover:underline" aria-expanded="false"><span class="lbl-more">Voir plus</span><span class="lbl-less hidden">Voir moins</span></button>
+                </div>
+            </article>
+            <article class="overflow-hidden rounded-lg border shadow">
+                <img src="https://emploi-sen.com/img/hotels/PULLMAN.jpg" alt="Pullman Dakar Teranga" class="h-52 w-full object-cover">
+                <div class="p-5">
+                    <h4 class="text-xl font-bold text-navy">PULLMAN</h4>
+                    <p class="mt-2 text-sm">Le Pullman Dakar Teranga bénéficie d’un emplacement privilégié au cœur du quartier des affaires de Dakar. Situé à seulement 1,5 km de l’océan, il propose une piscine extérieure et un centre d’affaires. <span class="hotel-more hidden">Les chambres modernes du Pullman Dakar Teranga disposent d’une télévision et d’un coffre-fort. Toutes comprennent une salle de bains privative avec baignoire, douche et toilettes, ainsi qu’un balcon privé. L’établissement propose un menu petit-déjeuner chaque matin. À la réception ouverte 24h/24, vous profiterez d’un service de change et d’un service de fax/photocopies. Une connexion Internet par câble est disponible dans les parties communes. L’embarcadère des ferrys à destination de l’île de Gorée est accessible en 11 minutes de route. Vous bénéficierez d’un parking privé sur place. L’hôtel propose également un service de voiturier et un service de location de voitures.</span></p>
+                    <button type="button" class="hotel-toggle mt-3 text-sm font-semibold text-orange-500 hover:underline" aria-expanded="false"><span class="lbl-more">Voir plus</span><span class="lbl-less hidden">Voir moins</span></button>
+                </div>
+            </article>
+            <article class="overflow-hidden rounded-lg border shadow">
+                <img src="https://emploi-sen.com/img/hotels/RADISSON.jpg" alt="Radisson Blu Dakar" class="h-52 w-full object-cover">
+                <div class="p-5">
+                    <h4 class="text-xl font-bold text-navy">RADISSON</h4>
+                    <p class="mt-2 text-sm">Installé à Dakar, dans le quartier huppé de la corniche de Fann, le Radisson Blu Hotel, Dakar Sea Plaza occupe un bâtiment contemporain pourvu d’une piscine extérieure. Vous trouverez un parcours de golf à proximité. <span class="hotel-more hidden">Revêtus d’un sol en marbre, tous les hébergements climatisés du Radisson Blu Dakar incluent un mobilier de marque, une télévision à écran plat ainsi qu’une salle de bains privative avec une douche à l’italienne. Certains donnent sur l’océan Atlantique. Le restaurant sur place sert une cuisine internationale fusion. Le chef met également à l’honneur une version moderne des spécialités traditionnelles sénégalaises. Vous pourrez savourer des boissons et des cocktails en plein air, au bar de la piscine. Situé à seulement 20 mètres de la plage, le Radisson Blu constitue un point de départ idéal pour découvrir le musée Théodore-Monod d’art africain de l’Institut fondamental d’Afrique noire (IFAN) de Dakar consacré à l’Afrique de l’Ouest et à l’île de Gorée. Sur demande, vous bénéficierez d’un service de navette aéroport depuis celui de Léopold-Sédar-Senghor.</span></p>
+                    <button type="button" class="hotel-toggle mt-3 text-sm font-semibold text-orange-500 hover:underline" aria-expanded="false"><span class="lbl-more">Voir plus</span><span class="lbl-less hidden">Voir moins</span></button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ========== GALERIE ========== -->
+    <section id="galerie" class="bg-gray-200/60 px-6 py-16">
+        <h2 class="titre">GALERIE</h2>
+        <h3 class="sous-titre">Quelques images de nos récents événements</h3>
+        <div class="mx-auto mt-10 grid max-w-6xl grid-cols-2 gap-4 md:grid-cols-4">
+            <img src="https://emploi-sen.com/img/SENEMPLOI/IMAGES/2.JPG" alt="" class="h-44 w-full rounded-lg object-cover">
+            <img src="https://emploi-sen.com/img/SENEMPLOI/IMAGES/3.jpg" alt="" class="h-44 w-full rounded-lg object-cover">
+            <img src="https://emploi-sen.com/img/SENEMPLOI/IMAGES/4.jpg" alt="" class="h-44 w-full rounded-lg object-cover">
+            <img src="https://emploi-sen.com/img/SENEMPLOI/IMAGES/8.jpg" alt="" class="h-44 w-full rounded-lg object-cover">
+            <img src="https://emploi-sen.com/img/SENEMPLOI/IMAGES/9.jpg" alt="" class="h-44 w-full rounded-lg object-cover">
+            <img src="https://emploi-sen.com/img/SENEMPLOI/IMAGES/10.jpg" alt="" class="h-44 w-full rounded-lg object-cover">
+            <img src="https://emploi-sen.com/img/SENEMPLOI/IMAGES/11.jpg" alt="" class="h-44 w-full rounded-lg object-cover">
+            <img src="https://emploi-sen.com/img/SENEMPLOI/IMAGES/12.jpg" alt="" class="h-44 w-full rounded-lg object-cover">
+        </div>
+    </section>
+
+    <!-- ========== PARTENAIRES ========== -->
+    <section id="partenaires" class="px-6 py-16">
+        <h2 class="titre">PARTENAIRES</h2>
+        <div class="mx-auto mt-10 flex max-w-5xl flex-wrap items-center justify-center gap-10">
+            <img src="https://emploi-sen.com/img/Partenaires/1.jpg" alt="Partenaire" class="h-20 object-contain">
+            <img src="https://emploi-sen.com/img/Partenaires/2.png" alt="Partenaire" class="h-20 object-contain">
+            <img src="https://emploi-sen.com/img/Partenaires/Logo-ADEPME.jpg" alt="ADEPME" class="h-20 object-contain">
+            <img src="https://emploi-sen.com/img/Partenaires/4.jpeg" alt="Partenaire" class="h-20 object-contain">
+        </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" class="bg-gray-200/60 px-6 py-16">
+        <h2 class="titre">CONTACTEZ-NOUS</h2>
+        <h3 class="sous-titre">Contactez-nous pour plus d’informations.</h3>
+        <div class="mx-auto mt-10 grid max-w-5xl gap-10 md:grid-cols-2">
+            <div class="space-y-6">
+                <div><h4 class="font-bold text-navy"><i class="fa-solid fa-location-dot mr-2 text-orange-500"></i>Adresse</h4><p>AMETRADE SENEGAL, Ngor Extension Lot N°430 TF 557, Dakar, Sénégal</p></div>
+                <div><h4 class="font-bold text-navy"><i class="fa-solid fa-phone mr-2 text-orange-500"></i>Téléphone</h4><p><a href="tel:+221338205214" class="hover:text-orange-500">+221 33 820 52 14</a> / <a href="tel:+221773608382" class="hover:text-orange-500">+221 77 360 83 82</a></p></div>
+                <div><h4 class="font-bold text-navy"><i class="fa-solid fa-envelope mr-2 text-orange-500"></i>E-mail</h4><p><a href="mailto:senegal@ametrade.org" class="hover:text-orange-500">senegal@ametrade.org</a></p></div>
+            </div>
+            <form class="space-y-4">
+                <input type="text" placeholder="Prénom et nom" required class="w-full rounded-lg border px-4 py-2">
+                <input type="email" placeholder="E-mail" required class="w-full rounded-lg border px-4 py-2">
+                <textarea rows="4" placeholder="Votre message" required class="w-full rounded-lg border px-4 py-2"></textarea>
+                <button type="submit" class="rounded-3xl bg-orange-500 px-7 py-2 text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-navy hover:shadow-lg">Envoyer</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-navy px-6 py-12 text-gray-300">
+        <div class="mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
+            <div>
+                <h4 class="mb-3 text-lg font-bold text-white">AMETRADE</h4>
+                <p class="text-sm">AME Trade Ltd est un organisateur international d’événements, spécialisé dans les conférences B2B, avec plus de 20 ans d’expérience dans les économies émergentes. Basée au Royaume-Uni, elle possède des bureaux régionaux en Angola, au Cameroun, au Mozambique, au Sénégal, en Afrique du Sud et en Zambie.</p>
+            </div>
+            <div>
+                <h4 class="mb-3 text-lg font-bold text-white">Menu</h4>
+                <ul class="space-y-1 text-sm">
+                    <li><a href="https://ametrade.org/cookie-policy/" class="hover:text-orange-500">Politique en matière de cookies</a></li>
+                    <li><a href="https://ametrade.org/cookie-policy/" class="hover:text-orange-500">Politique de confidentialité</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="mb-3 text-lg font-bold text-white">Nous contacter</h4>
+                <p class="text-sm">AMETRADE SENEGAL<br>Ngor Extension Lot N°430 TF 557<br>Dakar, Sénégal<br>+221 33 820 52 14 / +221 77 360 83 82<br>senegal@ametrade.org</p>
+                <a href="https://instagram.com/senemploidakar" target="_blank" aria-label="Instagram" class="mt-3 inline-block text-xl hover:text-orange-500"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+        <p class="mt-10 text-center text-sm">© Copyright SENEMPLOI by Promising Team.</p>
+    </footer>
+
+    <script>
+        // Menu mobile : affiche la liste en colonne sous le header
+        const burger = document.getElementById('burger');
+        const menu = document.getElementById('menu');
+        burger.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('absolute');
+            menu.classList.toggle('left-0');
+            menu.classList.toggle('top-full');
+            menu.classList.toggle('w-full');
+            menu.classList.toggle('flex-col');
+            menu.classList.toggle('items-start');
+            menu.classList.toggle('bg-navy');
+            menu.classList.toggle('p-6');
+        });
+    </script>
+
+    <script>
+        // Hôtels : bouton « Voir plus / Voir moins »
+        document.querySelectorAll('.hotel-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const card = btn.parentElement;
+                const open = card.querySelector('.hotel-more').classList.toggle('hidden') === false;
+                btn.querySelector('.lbl-more').classList.toggle('hidden', open);
+                btn.querySelector('.lbl-less').classList.toggle('hidden', !open);
+                btn.setAttribute('aria-expanded', open);
+            });
+        });
+    </script>
+      <!-- ============ MODAL INSCRIPTION ============ -->
+  <div id="registerModal" class="hidden fixed inset-0 z-[100] items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
+    <div class="relative w-full max-w-md bg-white shadow-2xl">
+      <div class="flex items-center justify-between border-b border-gray-200 px-6 py-4">
+        <h5 id="registerTitle" class="text-lg font-semibold text-[#060c22]">Inscription SENEMPLOI 2024</h5>
+        <button type="button" id="registerClose" class="text-2xl leading-none text-gray-400 transition hover:text-orange-500" aria-label="Fermer">&times;</button>
+      </div>
+      <form id="registerForm" class="space-y-4 p-6">
+        <input type="text" name="nom" placeholder="Prénom &amp; Nom" required class="w-full border border-gray-300 px-4 py-3 text-gray-800 focus:border-orange-500 focus:outline-none">
+        <input type="tel" name="telephone" placeholder="Téléphone" required class="w-full border border-gray-300 px-4 py-3 text-gray-800 focus:border-orange-500 focus:outline-none">
+        <input type="email" name="email" placeholder="Email" required class="w-full border border-gray-300 px-4 py-3 text-gray-800 focus:border-orange-500 focus:outline-none">
+        <p id="registerLoading" class="hidden text-center text-sm text-gray-500">Envoi en cours...</p>
+        <p id="registerOk" class="hidden bg-green-50 p-3 text-center text-sm text-green-700">Votre inscription a bien été envoyée. Merci !</p>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" id="registerCancel" class="bg-gray-200 px-6 py-2 text-gray-800 transition hover:bg-gray-300">Fermer</button>
+          <button type="submit" class="bg-orange-500 px-6 py-2 text-white transition hover:bg-orange-600">Envoyer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="modal.js"></script>
+  <script src="lang.js"></script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentation | SENEMPLOI</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    // Couleurs du site (modifie-les ici si besoin)
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            accent: "#f97316",      // orange des boutons et titres
+            accentdark: "#ea580c",  // survol des boutons
+            nuit: "#060c22",        // fond sombre header / footer
+            texte: "#322f2f",       // texte principal
+          },
+          fontFamily: { sans: ["Poppins", "sans-serif"] },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body class="font-sans text-texte bg-white">
+
+  <!-- ============ HEADER ============ -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-nuit/95 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+      <a href="index.html"><img src="https://emploi-sen.com/img/SEN.png" alt="SENEMPLOI" class="h-12" /></a>
+
+      <!-- Menu desktop -->
+      <nav class="hidden lg:block">
+        <ul class="flex items-center gap-6 text-sm font-medium text-white">
+          <li><a href="index.html" class="hover:text-accent transition">Accueil</a></li>
+
+          <li class="relative group">
+            <a href="#" class="hover:text-accent flex items-center gap-1 transition">Participer <i class="fa-solid fa-chevron-down text-[10px]"></i></a>
+            <ul class="absolute left-0 top-full pt-4 hidden group-hover:block">
+              <div class="bg-white text-texte w-44 py-2 shadow-lg">
+                <li><a href="participer.html" class="block px-4 py-2 hover:text-accent">Exposer</a></li>
+                <li><a href="sponsoriser.html" class="block px-4 py-2 hover:text-accent">Sponsoriser</a></li>
+                <li><a href="deleguer.html" class="block px-4 py-2 hover:text-accent">Déleguer</a></li>
+                <li><a href="visiter.html" class="block px-4 py-2 hover:text-accent">Visiter</a></li>
+              </div>
+            </ul>
+          </li>
+
+          <li class="relative group">
+            <a href="#" class="hover:text-accent flex items-center gap-1 transition">Partenaires <i class="fa-solid fa-chevron-down text-[10px]"></i></a>
+            <ul class="absolute left-0 top-full pt-4 hidden group-hover:block">
+              <div class="bg-white text-texte w-44 py-2 shadow-lg">
+                <li><a href="sponsors.html" class="block px-4 py-2 hover:text-accent">Sponsors</a></li>
+                <li><a href="exposants.html" class="block px-4 py-2 hover:text-accent">Exposants</a></li>
+                <li><a href="media.html" class="block px-4 py-2 hover:text-accent">Media</a></li>
+              </div>
+            </ul>
+          </li>
+
+          <li class="relative group">
+            <a href="#" class="text-accent flex items-center gap-1">Agenda <i class="fa-solid fa-chevron-down text-[10px]"></i></a>
+            <ul class="absolute left-0 top-full pt-4 hidden group-hover:block">
+              <div class="bg-white text-texte w-44 py-2 shadow-lg">
+                <li><a href="#" class="block px-4 py-2 text-accent hover:bg-gray-100">Presentation</a></li>
+                <li><a href="programme.html" class="block px-4 py-2 hover:text-accent">Programme</a></li>
+                <li><a href="#" class="block px-4 py-2 hover:text-accent">Orateurs</a></li>
+              </div>
+            </ul>
+          </li>
+
+          <li class="relative group">
+            <a href="#" class="hover:text-accent flex items-center gap-1 transition">Lieu &amp; Voyage <i class="fa-solid fa-chevron-down text-[10px]"></i></a>
+            <ul class="absolute left-0 top-full pt-4 hidden group-hover:block">
+              <div class="bg-white text-texte w-48 py-2 shadow-lg">
+                <li><a href="lieu.html" class="block px-4 py-2 hover:text-accent">Lieu</a></li>
+                <li><a href="horaire.html" class="block px-4 py-2 hover:text-accent">Horaire</a></li>
+                <li><a href="conseilsvoyage.html" class="block px-4 py-2 hover:text-accent">Conseils de voyage</a></li>
+              </div>
+            </ul>
+          </li>
+
+          <li class="relative group">
+            <a href="#" class="hover:text-accent flex items-center gap-1 transition">Actualités <i class="fa-solid fa-chevron-down text-[10px]"></i></a>
+            <ul class="absolute left-0 top-full pt-4 hidden group-hover:block">
+              <div class="bg-white text-texte w-52 py-2 shadow-lg">
+                <li><a href="#" class="block px-4 py-2 hover:text-accent">Étude de marché</a></li>
+                <li><a href="communique.html" class="block px-4 py-2 hover:text-accent">Communiqué de presse</a></li>
+              </div>
+            </ul>
+          </li>
+
+          <li><a href="#" class="hover:text-accent transition">Recrutement</a></li>
+          <li><a href="#contact" class="hover:text-accent transition">Contact</a></li>
+          <li>
+            <a data-register href="index.html#contact" class="border-2 border-accent text-white px-6 py-2 rounded-full hover:bg-accent transition">S'inscrire</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="lang-switch ml-auto mr-4 flex items-center gap-2 lg:ml-0 lg:mr-0"><button type="button" class="lang-btn" data-lang="fr" aria-label="Français" title="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button><button type="button" class="lang-btn" data-lang="en" aria-label="English" title="English"><svg viewBox="0 0 741 390" preserveAspectRatio="none" aria-hidden="true"><rect width="741" height="390" fill="#fff"/><rect y="0" width="741" height="30" fill="#B22234"/><rect y="60" width="741" height="30" fill="#B22234"/><rect y="120" width="741" height="30" fill="#B22234"/><rect y="180" width="741" height="30" fill="#B22234"/><rect y="240" width="741" height="30" fill="#B22234"/><rect y="300" width="741" height="30" fill="#B22234"/><rect y="360" width="741" height="30" fill="#B22234"/><rect width="296" height="210" fill="#3C3B6E"/><g fill="#fff"><circle cx="37" cy="35" r="13"/><circle cx="37" cy="82" r="13"/><circle cx="37" cy="129" r="13"/><circle cx="37" cy="176" r="13"/><circle cx="92" cy="35" r="13"/><circle cx="92" cy="82" r="13"/><circle cx="92" cy="129" r="13"/><circle cx="92" cy="176" r="13"/><circle cx="147" cy="35" r="13"/><circle cx="147" cy="82" r="13"/><circle cx="147" cy="129" r="13"/><circle cx="147" cy="176" r="13"/><circle cx="202" cy="35" r="13"/><circle cx="202" cy="82" r="13"/><circle cx="202" cy="129" r="13"/><circle cx="202" cy="176" r="13"/><circle cx="257" cy="35" r="13"/><circle cx="257" cy="82" r="13"/><circle cx="257" cy="129" r="13"/><circle cx="257" cy="176" r="13"/></g></svg></button></div>
+
+      <!-- Bouton burger -->
+      <button id="burger" class="lg:hidden text-white text-2xl" aria-label="Ouvrir le menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Menu mobile -->
+    <nav id="mobileMenu" class="hidden lg:hidden bg-nuit border-t border-white/10">
+      <ul class="px-4 py-4 space-y-3 text-white text-sm">
+        <li><a href="index.html">Accueil</a></li>
+        <li>Participer</li>
+        <li class="pl-4 space-y-2">
+          <a href="participer.html" class="block">Exposer</a>
+          <a href="sponsoriser.html" class="block">Sponsoriser</a>
+          <a href="deleguer.html" class="block">Déleguer</a>
+          <a href="visiter.html" class="block">Visiter</a>
+        </li>
+        <li>Partenaires</li>
+        <li class="pl-4 space-y-2">
+          <a href="sponsors.html" class="block">Sponsors</a>
+          <a href="exposants.html" class="block">Exposants</a>
+          <a href="media.html" class="block">Media</a>
+        </li>
+        <li class="text-accent">Agenda</li>
+        <li class="pl-4 space-y-2">
+          <a href="#" class="block text-accent">Presentation</a>
+          <a href="programme.html" class="block">Programme</a>
+          <a href="#" class="block">Orateurs</a>
+        </li>
+        <li>Lieu &amp; Voyage</li>
+        <li class="pl-4 space-y-2">
+          <a href="lieu.html" class="block">Lieu</a>
+          <a href="horaire.html" class="block">Horaire</a>
+          <a href="conseilsvoyage.html" class="block">Conseils de voyage</a>
+        </li>
+        <li>Actualités</li>
+        <li class="pl-4 space-y-2">
+          <a href="#" class="block">Étude de marché</a>
+          <a href="communique.html" class="block">Communiqué de presse</a>
+        </li>
+        <li><a href="#">Recrutement</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a data-register href="index.html#contact" class="inline-block border-2 border-accent px-6 py-2 rounded-full">S'inscrire</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="pt-20">
+
+    <!-- ============ BANDEAU TITRE ============ -->
+    <section class="bg-nuit text-white py-16 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold">Presentation</h1>
+      <div class="w-20 h-1 bg-accent mx-auto mt-4"></div>
+    </section>
+
+    <!-- ============ THÈMES DE LA CONFÉRENCE ============ -->
+    <section class="py-16">
+      <div class="max-w-5xl mx-auto px-4">
+        <p class="leading-8 text-center max-w-3xl mx-auto">
+          La conférence et les ateliers du SENEMPLOI porteront sur les thèmes suivants :
+        </p>
+
+        <ul class="grid sm:grid-cols-2 gap-x-10 gap-y-4 mt-10">
+          <li class="flex gap-4"><i class="fa-solid fa-circle-check text-accent mt-1.5"></i>Survie de l’entreprise</li>
+          <li class="flex gap-4"><i class="fa-solid fa-circle-check text-accent mt-1.5"></i>Définir votre stratégie face à la crise économique mondiale</li>
+          <li class="flex gap-4"><i class="fa-solid fa-circle-check text-accent mt-1.5"></i>Esprit d’entreprise dans le domaine de l’économie circulaire</li>
+          <li class="flex gap-4"><i class="fa-solid fa-circle-check text-accent mt-1.5"></i>Les facteurs clés de succès pour la création d’entreprise</li>
+          <li class="flex gap-4"><i class="fa-solid fa-circle-check text-accent mt-1.5"></i>Financement de projets en dehors du système bancaire</li>
+          <li class="flex gap-4"><i class="fa-solid fa-circle-check text-accent mt-1.5"></i>La diversification de l’activité</li>
+          <li class="flex gap-4"><i class="fa-solid fa-circle-check text-accent mt-1.5"></i>Reprise et transfert d’entreprise</li>
+          <li class="flex gap-4"><i class="fa-solid fa-circle-check text-accent mt-1.5"></i>Simplification de la gestion et du suivi comptables</li>
+          <li class="flex gap-4"><i class="fa-solid fa-circle-check text-accent mt-1.5"></i>Comment la technologie peut-elle renforcer votre entreprise ?</li>
+          <li class="flex gap-4"><i class="fa-solid fa-circle-check text-accent mt-1.5"></i>Discours de motivation par des gourous du monde des affaires</li>
+          <li class="flex gap-4"><i class="fa-solid fa-circle-check text-accent mt-1.5"></i>Comment commercialiser et promouvoir votre entreprise</li>
+          <li class="flex gap-4"><i class="fa-solid fa-circle-check text-accent mt-1.5"></i>Comment démarrer une entreprise avec un budget limité</li>
+          <li class="flex gap-4"><i class="fa-solid fa-circle-check text-accent mt-1.5"></i>Études de cas de startups à succès</li>
+          <li class="flex gap-4"><i class="fa-solid fa-circle-check text-accent mt-1.5"></i>Constituer une main-d’œuvre agile et adaptée à l’avenir</li>
+          <li class="flex gap-4"><i class="fa-solid fa-circle-check text-accent mt-1.5"></i>Récompensez et reconnaissez vos employés de nouvelles façons de les fidéliser.</li>
+          <li class="flex gap-4"><i class="fa-solid fa-circle-check text-accent mt-1.5"></i>Attraction et rétention dans un lieu de travail virtuel</li>
+          <li class="flex gap-4"><i class="fa-solid fa-circle-check text-accent mt-1.5"></i>Les tendances mondiales en matière de talents qui réinventent la culture d’entreprise</li>
+        </ul>
+
+        <div class="text-center mt-12">
+          <p class="font-medium">N’hésitez pas à nous contacter si vous souhaitez contribuer au débat !</p>
+          <button id="openContact"
+            class="mt-6 bg-accent hover:bg-accentdark text-white font-medium px-8 py-3 rounded-full transition">
+            Nous Contacter
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer id="contact" class="bg-nuit text-white/80">
+    <div class="max-w-7xl mx-auto px-4 py-14 grid md:grid-cols-3 gap-10">
+      <div>
+        <img src="https://emploi-sen.com/img/AME.png" alt="AME Trade" class="h-16 mb-4" />
+        <p class="text-sm leading-7">
+          AME Trade Ltd est un organisateur international d’événements, spécialisé dans les conférences B2B,
+          qui possède plus de 20 ans d’expérience dans les économies émergentes. Basée au Royaume-Uni, AME Trade
+          possède des bureaux régionaux en Angola, au Cameroun, au Mozambique, au Sénégal, en Afrique du Sud et
+          en Zambie, ainsi qu’une représentation dans plus de 15 pays d’Afrique.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-white font-semibold text-lg mb-4">Menu</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="https://ametrade.org/cookie-policy/" class="hover:text-accent transition"><i class="fa-solid fa-angle-right text-accent mr-2"></i>Politique en matière de cookies</a></li>
+          <li><a href="https://ametrade.org/cookie-policy/" class="hover:text-accent transition"><i class="fa-solid fa-angle-right text-accent mr-2"></i>Politique de Confidentialité</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-white font-semibold text-lg mb-4">Nous Contacter</h4>
+        <p class="text-sm leading-7">
+          AMETRADE SENEGAL<br />
+          Ngor Extension Lot N°430 TF 557<br />
+          Dakar, Sénégal<br />
+          <strong class="text-white">Numéro :</strong> +221 33 820 52 14 / +221 77 360 83 82<br />
+          <strong class="text-white">Email :</strong> senegal@ametrade.org
+        </p>
+        <div class="flex gap-3 mt-5">
+          <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent flex items-center justify-center transition"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://instagram.com/senemploidakar?igshid=YmMyMTA2M2Y=" class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent flex items-center justify-center transition"><i class="fa-brands fa-google-plus-g"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent flex items-center justify-center transition"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 py-5 text-center text-sm">
+      © Copyright <strong class="text-white">SENEMPLOI</strong> by Promising Team.
+    </div>
+  </footer>
+
+  <!-- Bouton retour en haut -->
+  <a href="#" id="toTop"
+     class="hidden fixed bottom-5 right-5 w-11 h-11 rounded-full bg-accent hover:bg-accentdark text-white items-center justify-center shadow-lg transition">
+    <i class="fa-solid fa-arrow-up"></i>
+  </a>
+
+  <!-- ============ MODAL « NOUS CONTACTER » ============ -->
+  <div id="contactModal" class="hidden fixed inset-0 z-[60] bg-black/60 items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg p-8 relative">
+      <button id="closeContact" class="absolute top-3 right-4 text-2xl text-gray-400 hover:text-accent" aria-label="Fermer">&times;</button>
+      <h3 class="text-2xl font-semibold text-nuit mb-6">Nous Contacter</h3>
+
+      <form id="contactForm" class="space-y-4">
+        <input type="text" placeholder="Votre nom" required
+               class="w-full border border-gray-300 px-4 py-3 focus:outline-none focus:border-accent" />
+        <input type="email" placeholder="Votre email" required
+               class="w-full border border-gray-300 px-4 py-3 focus:outline-none focus:border-accent" />
+        <input type="text" placeholder="Sujet" required
+               class="w-full border border-gray-300 px-4 py-3 focus:outline-none focus:border-accent" />
+        <textarea rows="5" placeholder="Message" required
+                  class="w-full border border-gray-300 px-4 py-3 focus:outline-none focus:border-accent"></textarea>
+
+        <p id="msgOk" class="hidden text-green-600 text-sm">Votre message a bien été envoyé. Merci!</p>
+        <p id="msgErr" class="hidden text-red-600 text-sm">Une erreur lord de l'envoie est survenu</p>
+
+        <div class="text-center">
+          <button type="submit" class="bg-accent hover:bg-accentdark text-white px-10 py-3 rounded-full transition">Envoyer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Menu mobile
+    document.getElementById("burger").addEventListener("click", () => {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    });
+
+    // Modal contact
+    const modal = document.getElementById("contactModal");
+    const openModal = () => { modal.classList.remove("hidden"); modal.classList.add("flex"); };
+    const closeModal = () => { modal.classList.add("hidden"); modal.classList.remove("flex"); };
+    document.getElementById("openContact").addEventListener("click", openModal);
+    document.getElementById("closeContact").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+
+    // Envoi du formulaire (démo : à relier à ton backend)
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("msgErr").classList.add("hidden");
+      document.getElementById("msgOk").classList.remove("hidden");
+      e.target.reset();
+    });
+
+    // Bouton retour en haut
+    const toTop = document.getElementById("toTop");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 300) { toTop.classList.remove("hidden"); toTop.classList.add("flex"); }
+      else { toTop.classList.add("hidden"); toTop.classList.remove("flex"); }
+    });
+  </script>
+    <!-- ============ MODAL INSCRIPTION ============ -->
+  <div id="registerModal" class="hidden fixed inset-0 z-[100] items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
+    <div class="relative w-full max-w-md bg-white shadow-2xl">
+      <div class="flex items-center justify-between border-b border-gray-200 px-6 py-4">
+        <h5 id="registerTitle" class="text-lg font-semibold text-[#060c22]">Inscription SENEMPLOI 2024</h5>
+        <button type="button" id="registerClose" class="text-2xl leading-none text-gray-400 transition hover:text-orange-500" aria-label="Fermer">&times;</button>
+      </div>
+      <form id="registerForm" class="space-y-4 p-6">
+        <input type="text" name="nom" placeholder="Prénom &amp; Nom" required class="w-full border border-gray-300 px-4 py-3 text-gray-800 focus:border-orange-500 focus:outline-none">
+        <input type="tel" name="telephone" placeholder="Téléphone" required class="w-full border border-gray-300 px-4 py-3 text-gray-800 focus:border-orange-500 focus:outline-none">
+        <input type="email" name="email" placeholder="Email" required class="w-full border border-gray-300 px-4 py-3 text-gray-800 focus:border-orange-500 focus:outline-none">
+        <p id="registerLoading" class="hidden text-center text-sm text-gray-500">Envoi en cours...</p>
+        <p id="registerOk" class="hidden bg-green-50 p-3 text-center text-sm text-green-700">Votre inscription a bien été envoyée. Merci !</p>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" id="registerCancel" class="bg-gray-200 px-6 py-2 text-gray-800 transition hover:bg-gray-300">Fermer</button>
+          <button type="submit" class="bg-orange-500 px-6 py-2 text-white transition hover:bg-orange-600">Envoyer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="modal.js"></script>
+  <script src="lang.js"></script>
+</body>
+</html>
